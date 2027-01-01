@@ -135,7 +135,11 @@
   .rows{border-top:1px solid var(--line)}
   .rows > *{padding:28px 0; border-bottom:1px solid var(--line)}
   .rows p{color:var(--ink2)}
-  .tags{margin-top:8px}
+  summary{cursor:pointer; width:fit-content; color:var(--ink2); transition:color .15s var(--ease)}
+  summary:hover{color:var(--ink)}
+  .tech{margin-top:8px}
+  .tech summary{font-size:15px; line-height:28px; color:var(--muted)}
+  .tech summary:hover{color:var(--ink)}
 
   .do-row{display:grid; grid-template-columns:1fr 1.2fr; gap:12px 48px}
   .proj{display:grid; grid-template-columns:1fr auto; gap:8px 32px}
@@ -151,6 +155,9 @@
   .featured .meta{color:var(--feat-ink2)}
   .featured h3{font-size:clamp(28px,3.4vw,40px); line-height:1.12; letter-spacing:-.02em; margin-top:12px}
   .featured p{color:var(--feat-ink2); margin-top:20px}
+  .featured summary{color:var(--feat-ink2)}
+  .featured summary:hover{color:var(--feat-ink)}
+  .featured .tech p{margin-top:4px}
   .featured .btn{border-color:var(--feat-line); color:var(--feat-ink)}
   .featured .btn:hover{background:var(--feat-line)}
   .featured .btn.primary{background:var(--feat-ink); border-color:var(--feat-ink); color:var(--feat-bg)}
@@ -173,16 +180,15 @@
   /* experience */
   .exp-grid{display:grid; grid-template-columns:1.9fr 1fr; gap:64px; align-items:start}
   .job{display:grid; grid-template-columns:152px 1fr; gap:4px 24px}
-  .job .meta{line-height:25px}
+  .job > .meta{line-height:25px}
   .job h3 span{color:var(--ink2); font-weight:400}
   .job p, .side p{margin-top:4px}
   @media (max-width:900px){ .exp-grid{grid-template-columns:1fr; gap:48px} }
   @media (max-width:560px){ .job{grid-template-columns:1fr} }
 
   /* skills */
-  .skill{display:grid; grid-template-columns:1fr 2.4fr; gap:8px 48px}
-  .skill ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; color:var(--ink2)}
-  @media (max-width:760px){ .skill{grid-template-columns:1fr} }
+  .skill summary, .skill h3{font-size:18px; font-weight:500; line-height:28px; color:var(--ink)}
+  .skill ul{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; color:var(--ink2)}
 
   /* contact */
   .contact{padding-bottom:112px}
@@ -229,7 +235,7 @@
     <div class="hero-grid">
       <div>
         <h1>I build LLM agents for organisations, and the tests that show whether they work</h1>
-        <p class="lede">I'm Matei Alexandru Dobre, an AI engineer in Groningen. At Noema I lead a small team building production agents for a development finance institution. I also consult for FameLoop and run my own practice, Wano Technologies.</p>
+        <p class="lede">I'm Matei Alexandru Dobre, an AI engineer in Groningen. I work through my own company, Wano Technologies, for two clients. For Noema, I lead a small team building AI agents for a development finance institution. For FameLoop, I help build a product that shows brands how AI assistants cite them.</p>
         <div class="btn-row">
           <a class="btn primary" href="#projects">View projects</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -265,8 +271,8 @@
     </div>
 
     <div class="strip">
-      <div class="fact"><b>Noema</b><span>AI Consultant, since Jan 2026</span></div>
-      <div class="fact"><b>FameLoop</b><span>Consultant, since Feb 2026</span></div>
+      <div class="fact"><b>Noema</b><span>Client, since Sept 2025</span></div>
+      <div class="fact"><b>FameLoop</b><span>Client, since Feb 2026</span></div>
       <div class="fact"><b>University of Groningen</b><span>BSc Computer Science, 2020–2025</span></div>
       <div class="fact"><b>Focus</b><span>Agentic AI, RAG, LLM evaluation</span></div>
     </div>
@@ -275,19 +281,28 @@
   <!-- ================= ABOUT ================= -->
   <section id="about" class="wrap">
     <h2>What I do</h2>
-    <p class="sec-sub">Most of my work sits where language models meet real organisational data: production agents with the right tools and context, and the evaluation to prove they can be trusted.</p>
+    <p class="sec-sub">I help organisations use AI on their own documents and data, and check that its answers can be trusted.</p>
     <div class="rows">
       <div class="do-row">
-        <div><h3>LLM agents and RAG systems</h3><p class="meta tags">LlamaIndex, LangChain, MCP, A2A, Azure OpenAI</p></div>
-        <p>Production AI agents for enterprise use, with multi-agent workflows, tool-calling and retrieval over an organisation's own documents. Currently leading a small team building agents for a development finance institution.</p>
+        <h3>AI assistants that work with your own documents</h3>
+        <div>
+          <p>A general chatbot doesn't know what's in your files. I build assistants that look up answers in your organisation's documents, and I lead a small team doing this for a development finance institution.</p>
+          <details class="tech"><summary aria-label="Technical details: AI assistants that work with your own documents">Technical details</summary><p class="meta">LlamaIndex, LangChain, MCP, A2A, Azure OpenAI. Multi-agent workflows, tool-calling and retrieval (RAG).</p></details>
+        </div>
       </div>
       <div class="do-row">
-        <div><h3>Evaluation and applied ML</h3><p class="meta tags">Arize Phoenix, LLM-as-judge, PyTorch, cGANs</p></div>
-        <p>Agent evaluation platforms that track hallucination, latency, cost and token use with production tracing. From my research background, models trained for a specific job and measured against a baseline, like the GAN that restores camera sensor fingerprints.</p>
+        <h3>Checking that AI gets it right</h3>
+        <div>
+          <p>AI can sound right and still be wrong. I build tests that show when an assistant makes things up, how long it takes and what it costs, so a team can compare versions on evidence.</p>
+          <details class="tech"><summary aria-label="Technical details: Checking that AI gets it right">Technical details</summary><p class="meta">Arize Phoenix, LLM-as-judge, production tracing, PyTorch.</p></details>
+        </div>
       </div>
       <div class="do-row">
-        <div><h3>Full-stack and deployment</h3><p class="meta tags">TypeScript, React, Python APIs, Azure, Docker, Kubernetes</p></div>
-        <p>The half that decides whether AI ships: document ingestion into vector stores and MongoDB, REST APIs, TypeScript frontends, CI/CD and containerised deployment on Azure.</p>
+        <h3>Getting it into daily use</h3>
+        <div>
+          <p>A working demo is only half the job. I also build what surrounds it: the document imports, the screens people use and the setup that keeps it running.</p>
+          <details class="tech"><summary aria-label="Technical details: Getting it into daily use">Technical details</summary><p class="meta">TypeScript, React, Python REST APIs, MongoDB, vector stores, CI/CD, Docker and Kubernetes on Azure.</p></details>
+        </div>
       </div>
     </div>
   </section>
@@ -300,8 +315,9 @@
     <article class="featured">
       <div>
         <span class="meta">Bachelor's thesis, 2025, 45 pages</span>
-        <h3>GAN-based sensor pattern noise restoration</h3>
-        <p>Every camera sensor leaves a faint, unique noise fingerprint in its images. It is useful for forensics, but JPEG compression damages it. I trained a conditional GAN to restore that pattern from compressed images, then measured how often the source camera could be identified with and without it.</p>
+        <h3>Identifying a camera from a compressed photo</h3>
+        <p>Every camera leaves a faint fingerprint in its photos, which helps investigators trace an image to its source. JPEG compression damages it. I trained a model to restore it, and at medium compression correct camera matches rose from 50% to 66% of image patches, in a test with three camera models.</p>
+        <details class="tech"><summary aria-label="Technical details: Identifying a camera from a compressed photo">Technical details</summary><p class="meta">Conditional GAN that restores sensor pattern noise, tested per patch on three Nikon models.</p></details>
         <div class="btn-row">
           <a class="btn primary" href="assets/Matei-Dobre-GAN-Sensor-Pattern-Noise-Restoration-Thesis.pdf" target="_blank" rel="noopener">Read the thesis (PDF)</a>
           <a class="btn" href="https://github.com/dobrematei14/GAN-based-Sensor-Pattern-Noise-Restoration" target="_blank" rel="noopener">View on GitHub</a>
@@ -322,25 +338,25 @@
     <div class="rows">
       <div class="proj">
         <div>
-          <h3>RAG-based university information system</h3>
-          <p>A retrieval-augmented assistant that answers questions about university information from source documents, instead of relying on what a model happens to memorise.</p>
-          <p class="meta tags">RAG, LLMs, LlamaIndex</p>
+          <h3>University information assistant</h3>
+          <p>University information was spread over many web pages. With a team, I built a chatbot that finds the relevant pages and answers students' questions from them.</p>
+          <details class="tech"><summary aria-label="Technical details: University information assistant">Technical details</summary><p class="meta">RAG, LlamaIndex, web scraping.</p></details>
         </div>
         <span class="meta">Sept–Oct 2023</span>
       </div>
       <div class="proj">
         <div>
           <h3>Too Good To Go notifications</h3>
-          <p>A small automation that watches for available surprise bags and sends a notification before they sell out.</p>
-          <p class="meta tags">Automation, Python</p>
+          <p>Surprise bags sell out quickly. I built a small tool that watches for them and alerts me when one appears.</p>
+          <details class="tech"><summary aria-label="Technical details: Too Good To Go notifications">Technical details</summary><p class="meta">Python.</p></details>
         </div>
         <span class="meta">Personal tool</span>
       </div>
       <div class="proj">
         <div>
           <h3>Agent evaluation platform</h3>
-          <p>Evaluation and observability for production agents at Noema, built on Arize Phoenix: LLM-as-judge scoring, hallucination checks, and latency, cost and token metrics with full production tracing.</p>
-          <p class="meta tags">Arize Phoenix, LLM-as-judge, observability</p>
+          <p>Noema's AI team needed to compare its assistants fairly. I built a platform where they can run several assistants on several test sets and see accuracy problems, speed and cost together. It has shipped and is used.</p>
+          <details class="tech"><summary aria-label="Technical details: Agent evaluation platform">Technical details</summary><p class="meta">Arize Phoenix, LLM-as-judge scoring, hallucination checks, latency, cost and token metrics, production tracing.</p></details>
         </div>
         <span class="meta">Noema, 2026</span>
       </div>
@@ -357,43 +373,49 @@
         <div class="job">
           <span class="meta">Feb 2026–present</span>
           <div>
-            <h3>Consultant <span>at FameLoop</span></h3>
-            <p>Remote, part-time. Full-stack AI visibility platform tracking how brands are cited across LLMs (ChatGPT, Claude, Perplexity) and search engines: FameScore, share of voice and plan management, prompt-engineering workflows, TypeScript/React frontend.</p>
+            <h3>Consultant <span>for FameLoop, via Wano Technologies</span></h3>
+            <p>I help build a product that shows brands how they are cited by ChatGPT, Claude, Perplexity and search engines. I built core features, including its visibility score and share-of-voice analysis. It has shipped and is used.</p>
+            <details class="tech"><summary aria-label="Technical details: Consultant for FameLoop, via Wano Technologies">Technical details</summary><p class="meta">TypeScript, React, prompt-engineering workflows.</p></details>
           </div>
         </div>
         <div class="job">
           <span class="meta">Jan 2026–present</span>
           <div>
-            <h3>AI Consultant <span>at Noema</span></h3>
-            <p>Leading a small team building production AI agents for a development finance institution, across development and QA, with LlamaIndex, MCP and multi-agent systems on Azure OpenAI and Claude. Built the agent evaluation platform on Arize Phoenix, and work across RAG, vector stores, context engineering, Python REST APIs and Docker/Kubernetes on Azure.</p>
+            <h3>AI Consultant <span>for Noema, via Wano Technologies</span></h3>
+            <p>I lead a small team building AI assistants for a development finance institution, and I'm responsible for both development and quality. When client testing turned up wrong answers, I traced the causes and fixed them. The agents have shipped and are used.</p>
+            <details class="tech"><summary aria-label="Technical details: AI Consultant for Noema, via Wano Technologies">Technical details</summary><p class="meta">LlamaIndex, MCP and multi-agent systems on Azure OpenAI and Claude. RAG, vector stores, Python REST APIs, Docker and Kubernetes on Azure.</p></details>
           </div>
         </div>
         <div class="job">
           <span class="meta">Sept 2025–Jan 2026</span>
           <div>
-            <h3>Associate Analyst, Data Science &amp; AI <span>at Noema</span></h3>
-            <p>Document ingestion from Confluence, Jira and SharePoint into MongoDB with LlamaIndex, custom LLM agent tools, CI/CD, and an analytics dashboard.</p>
+            <h3>Associate Analyst, Data Science &amp; AI <span>for Noema, via Wano Technologies</span></h3>
+            <p>Company knowledge sat in three separate systems. I brought it together so AI assistants could use it, and built a dashboard showing usage and cost.</p>
+            <details class="tech"><summary aria-label="Technical details: Associate Analyst, Data Science &amp; AI for Noema, via Wano Technologies">Technical details</summary><p class="meta">LlamaIndex, MongoDB, custom agent tools, CI/CD. Sources: Confluence, Jira and SharePoint.</p></details>
           </div>
         </div>
         <div class="job">
           <span class="meta">July–Aug 2025</span>
           <div>
             <h3>Data Science Intern <span>at Noema</span></h3>
-            <p>AI agents with multi-stage reasoning, assistants with tool integration, and custom ML models with their evaluation frameworks.</p>
+            <p>I built AI assistants for specific business tasks, and analysed data quality for a stakeholder presentation.</p>
+            <details class="tech"><summary aria-label="Technical details: Data Science Intern at Noema">Technical details</summary><p class="meta">Multi-stage reasoning agents, tool integration, custom ML models.</p></details>
           </div>
         </div>
         <div class="job">
           <span class="meta">Feb–July 2022</span>
           <div>
             <h3>ML Engineer Intern <span>at Zeehondencentrum Pieterburen</span></h3>
-            <p>Seal survival classification with ensemble methods, plus a real-time inference app, at the seal centre in Pieterburen.</p>
+            <p>I built a model that estimates a seal's chance of survival, and an app that shows each estimate with its confidence. It was designed as decision support.</p>
+            <details class="tech"><summary aria-label="Technical details: ML Engineer Intern at Zeehondencentrum Pieterburen">Technical details</summary><p class="meta">Ensemble methods, cross-validation, real-time inference.</p></details>
           </div>
         </div>
         <div class="job">
           <span class="meta">June–Sept 2019</span>
           <div>
             <h3>SQL Report Developer Intern <span>at Agricover Credit</span></h3>
-            <p>Automated reporting and SQL-based financial reports for agricultural financing.</p>
+            <p>I automated financial reports for a company that lends to farmers.</p>
+            <details class="tech"><summary aria-label="Technical details: SQL Report Developer Intern at Agricover Credit">Technical details</summary><p class="meta">SQL.</p></details>
           </div>
         </div>
       </div>
@@ -405,7 +427,7 @@
         </div>
         <div>
           <h3>Wano Technologies</h3>
-          <p>My sole-trader practice since September 2025, running alongside the Noema and FameLoop work.</p>
+          <p>My one-person company (zzp in Dutch), started in September 2025. Noema and FameLoop are its clients.</p>
         </div>
         <div>
           <h3>Based in Groningen</h3>
@@ -420,18 +442,18 @@
     <h2>The toolkit</h2>
     <p class="sec-sub">What I reach for day to day, grouped by the job it does.</p>
     <div class="rows">
-      <div class="skill">
-        <h3>AI and machine learning</h3>
+      <details class="skill">
+        <summary>AI and machine learning</summary>
         <ul><li>Agentic AI</li><li>RAG</li><li>MCP</li><li>A2A</li><li>LlamaIndex</li><li>LangChain</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Hugging Face</li><li>NLP</li><li>Computer vision</li><li>Deep learning</li><li>MLOps</li></ul>
-      </div>
-      <div class="skill">
-        <h3>Languages and data</h3>
+      </details>
+      <details class="skill">
+        <summary>Languages and data</summary>
         <ul><li>Python</li><li>TypeScript</li><li>SQL</li><li>Java</li><li>C</li><li>MongoDB</li></ul>
-      </div>
-      <div class="skill">
-        <h3>Engineering and cloud</h3>
+      </details>
+      <details class="skill">
+        <summary>Engineering and cloud</summary>
         <ul><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>React</li></ul>
-      </div>
+      </details>
       <div class="skill">
         <h3>Spoken languages</h3>
         <ul><li>English (native/bilingual)</li><li>Romanian (native/bilingual)</li><li>Japanese (beginner, towards A1)</li></ul>
@@ -442,7 +464,7 @@
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="wrap contact">
     <h2>Have a problem that needs an AI system, not a demo?</h2>
-    <p>I'm always glad to talk about production LLM agents, RAG and evaluation work, or what's next for Wano Technologies. Email is fastest.</p>
+    <p>Tell me what you want an AI system to do, or what yours is getting wrong. Email is fastest.</p>
     <div class="btn-row">
       <a class="btn primary" href="mailto:dobre.matei.ichb@gmail.com">dobre.matei.ichb@gmail.com</a>
       <button class="btn" id="copyBtn" type="button">Copy email</button>
