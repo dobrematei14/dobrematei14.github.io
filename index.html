@@ -22,7 +22,7 @@
     --scene:max(168px, 11.67vw);
     --ease:cubic-bezier(.22,1,.36,1);
   }
-  @media (prefers-color-scheme: dark){
+  @media screen and (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       color-scheme: dark;
       --bg:#171b15; --panel:#1f251d; --panel2:#2a3227;
@@ -33,17 +33,19 @@
       --feat-bg:#222b20; --feat-line:#3d4a39;
     }
   }
-  :root[data-theme="dark"]{
-    color-scheme: dark;
-    --bg:#171b15; --panel:#1f251d; --panel2:#2a3227;
-    --ink:#eeece0; --ink2:#bfc5b4; --muted:#99a18e;
-    --line:#2f372b; --line2:#4a5543;
-    --accent:#a9c298; --accent-ink:#171b15;
-    --sage:#5f7856; --sage2:#465a40; --glow:#f0c674;
-    --feat-bg:#222b20; --feat-line:#3d4a39;
+  @media screen{
+    :root[data-theme="dark"]{
+      color-scheme: dark;
+      --bg:#171b15; --panel:#1f251d; --panel2:#2a3227;
+      --ink:#eeece0; --ink2:#bfc5b4; --muted:#99a18e;
+      --line:#2f372b; --line2:#4a5543;
+      --accent:#a9c298; --accent-ink:#171b15;
+      --sage:#5f7856; --sage2:#465a40; --glow:#f0c674;
+      --feat-bg:#222b20; --feat-line:#3d4a39;
+    }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
   @media (prefers-reduced-motion: reduce), print{ html{scroll-behavior:auto} *, *::before{transition:none!important; animation:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -82,9 +84,9 @@
   .nav .menu-btn{display:none}
   @media (max-width:860px){
     .nav .menu-btn{display:inline-flex}
-    .links{display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; padding:8px; background:var(--bg); border-bottom:1px solid var(--line)}
+    .links{display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; padding:8px; background:var(--bg); border-bottom:1px solid var(--line); max-height:calc(100dvh - 65px); overflow-y:auto; overscroll-behavior:contain}
     .links.open{display:flex}
-    .links a{height:44px}
+    .links a{height:44px; flex:none}
   }
 
   /* ---------- buttons ---------- */
@@ -141,7 +143,7 @@
   }
 
   /* ---------- sections ---------- */
-  section{padding-top:112px}
+  section{padding-top:112px; scroll-margin-top:-80px}
   section h2{font-size:clamp(32px,4vw,40px); line-height:1.1; letter-spacing:-.02em}
   .sec-sub{color:var(--ink2); max-width:42em; margin:12px 0 40px; font-size:18px}
   .rows{border-top:1px solid var(--line)}
@@ -258,9 +260,9 @@
   .u path{stroke-dasharray:1; animation:draw .9s .5s var(--ease) backwards}
   .hero-art .sprig{animation:breeze 4s .3s ease-in-out backwards}
   .hero-art .b{animation-delay:.5s}
+  .seen:not(.pair){animation:rise .6s var(--ease) backwards}
+  .pair.seen .bar{animation:grow .9s var(--ease) backwards}
   @supports (animation-timeline: view()){
-    section h2, .sec-sub, .rows > *, .featured, .contact .btn-row{animation:rise linear backwards; animation-timeline:view(); animation-range:entry 0% entry 70%}
-    .bar{animation:grow linear both; animation-timeline:view(); animation-range:entry 0% cover 30%}
     .contact .sprig{animation:sway linear both; animation-timeline:view()}
   }
 
@@ -277,6 +279,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Matei Dobre, home"><span class="mark" aria-hidden="true">M</span>Matei Dobre</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
     <nav class="links" id="links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -286,7 +289,6 @@
       <a href="assets/Matei-Dobre-CV.pdf" download>CV</a>
     </nav>
     <button id="themeBtn" type="button" aria-label="Toggle light and dark theme">Dark</button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   </div>
 </header>
 
@@ -601,6 +603,24 @@
     } else { fallback(); }
   });
 
+  /* ---- entrances: play once, on time rather than scroll position, so nothing rests half-drawn ---- */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("seen"); io.unobserve(e.target); }
+      });
+    });
+    document.querySelectorAll("section h2, .sec-sub, .rows > *, .featured, .pair, .contact .btn-row").forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- paper cannot be clicked: print with every toggle open ---- */
+  var opened = [];
+  window.addEventListener("beforeprint", function(){
+    opened = Array.from(document.querySelectorAll("details:not([open])"));
+    opened.forEach(function(d){ d.open = true; });
+  });
+  window.addEventListener("afterprint", function(){ opened.forEach(function(d){ d.open = false; }); });
+
   /* ---- mobile menu ---- */
   var menuBtn = document.getElementById("menuBtn");
   var links = document.getElementById("links");
@@ -610,6 +630,9 @@
   }
   menuBtn.addEventListener("click", function(){ setMenu(!links.classList.contains("open")); });
   links.addEventListener("click", function(){ setMenu(false); });
+  document.querySelector("header").addEventListener("focusout", function(e){
+    if (e.relatedTarget && !this.contains(e.relatedTarget)) setMenu(false);
+  });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && links.classList.contains("open")){ setMenu(false); menuBtn.focus(); }
   });
